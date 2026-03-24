@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    --background: 0.22 0.01 160;
+    --foreground: 0.97 0.01 90;
+    --card: 0.96 0.02 90;
+    --card-foreground: 0.18 0.01 100;
+    --popover: 0.26 0.02 160;
+    --popover-foreground: 0.97 0.01 90;
+    --primary: 0.91 0.04 90;
+    --primary-foreground: 0.18 0.01 100;
+    --secondary: 0.27 0.03 160;
+    --secondary-foreground: 0.97 0.01 90;
+    --muted: 0.3 0.02 160;
+    --muted-foreground: 0.72 0.01 90;
+    --accent: 0.58 0.09 55;
+    --accent-foreground: 0.97 0.01 90;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.32 0.02 160;
+    --input: 0.32 0.02 160;
+    --ring: 0.58 0.09 55;
+    --wood: 0.52 0.06 55;
+    --wood-dark: 0.44 0.05 55;
+    --wood-foreground: 0.97 0.01 90;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.2 0.01 160;
+    --sidebar-foreground: 0.97 0.01 90;
+    --sidebar-primary: 0.91 0.04 90;
+    --sidebar-primary-foreground: 0.18 0.01 100;
+    --sidebar-accent: 0.27 0.03 160;
+    --sidebar-accent-foreground: 0.97 0.01 90;
+    --sidebar-border: 0.32 0.02 160;
+    --sidebar-ring: 0.58 0.09 55;
+  }
+
+  .dark {
+    --background: 0.22 0.01 160;
+    --foreground: 0.97 0.01 90;
+    --card: 0.96 0.02 90;
+    --card-foreground: 0.18 0.01 100;
+    --popover: 0.26 0.02 160;
+    --popover-foreground: 0.97 0.01 90;
+    --primary: 0.91 0.04 90;
+    --primary-foreground: 0.18 0.01 100;
+    --secondary: 0.27 0.03 160;
+    --secondary-foreground: 0.97 0.01 90;
+    --muted: 0.3 0.02 160;
+    --muted-foreground: 0.72 0.01 90;
+    --accent: 0.58 0.09 55;
+    --accent-foreground: 0.97 0.01 90;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.32 0.02 160;
+    --input: 0.32 0.02 160;
+    --ring: 0.58 0.09 55;
+    --sidebar: 0.2 0.01 160;
+    --sidebar-foreground: 0.97 0.01 90;
+    --sidebar-primary: 0.91 0.04 90;
+    --sidebar-primary-foreground: 0.18 0.01 100;
+    --sidebar-accent: 0.27 0.03 160;
+    --sidebar-accent-foreground: 0.97 0.01 90;
+    --sidebar-border: 0.32 0.02 160;
+    --sidebar-ring: 0.58 0.09 55;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .wood-texture {
+    background-color: oklch(var(--wood));
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        oklch(var(--wood-dark) / 0.3) 2px,
+        oklch(var(--wood-dark) / 0.3) 3px
+      ),
+      repeating-linear-gradient(
+        180deg,
+        transparent,
+        transparent 8px,
+        oklch(var(--wood-dark) / 0.15) 8px,
+        oklch(var(--wood-dark) / 0.15) 9px
+      );
+  }
+
+  .card-light {
+    background-color: oklch(var(--card));
+    color: oklch(var(--card-foreground));
+  }
+
+  .scrog-hero {
+    background: linear-gradient(
+        135deg,
+        oklch(0.18 0.05 160 / 0.95) 0%,
+        oklch(0.22 0.06 150 / 0.85) 40%,
+        oklch(0.28 0.08 140 / 0.7) 100%
+      ),
+      radial-gradient(
+        ellipse at 70% 50%,
+        oklch(0.35 0.12 145 / 0.4) 0%,
+        transparent 70%
+      );
+  }
+}

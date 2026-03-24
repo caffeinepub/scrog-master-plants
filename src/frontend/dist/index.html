@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SCROG Master" />
+    <meta name="theme-color" content="#1a4a1a" />
+    <meta name="description" content="Guia completo de cultivo SCROG para cannabis. Gerencie projetos e maximize sua colheita." />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/assets/generated/icon-192.dim_192x192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/assets/generated/icon-192.dim_192x192.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/assets/generated/icon-512.dim_512x512.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/generated/icon-192.dim_192x192.png" />
+
+    <title>SCROG Master Plants</title>
+    <script type="module" crossorigin src="/assets/index-CKfSaG1d.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BrqHwvHh.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Register Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then((reg) => console.log('SW registered:', reg.scope))
+            .catch((err) => console.warn('SW registration failed:', err));
+        });
+      }
+    </script>
+  </body>
+</html>
