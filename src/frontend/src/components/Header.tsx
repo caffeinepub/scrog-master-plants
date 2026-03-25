@@ -91,6 +91,14 @@ export default function Header() {
             >
               Projetos
             </Link>
+            <Link
+              to="/equipamentos"
+              className="px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground rounded-md transition-colors"
+              activeProps={{ className: "text-foreground bg-muted" }}
+              data-ocid="nav.link"
+            >
+              Equipamentos
+            </Link>
           </nav>
           <div className="ml-auto">
             {isAuthenticated ? (

@@ -10,6 +10,7 @@ import {
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import ProfileSetupModal from "./components/ProfileSetupModal";
+import EquipmentPage from "./pages/EquipmentPage";
 import HomePage from "./pages/HomePage";
 import PlantGuidePage from "./pages/PlantGuidePage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
@@ -55,11 +56,18 @@ const projectDetailRoute = createRoute({
   component: ProjectDetailPage,
 });
 
+const equipmentRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/equipamentos",
+  component: EquipmentPage,
+});
+
 const routeTree = rootRoute.addChildren([
   homeRoute,
   guideRoute,
   projectsRoute,
   projectDetailRoute,
+  equipmentRoute,
 ]);
 
 const router = createRouter({ routeTree });
